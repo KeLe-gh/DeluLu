@@ -8,6 +8,7 @@ import {
     mapRankingList,
 } from './database.mappers'
 import type { Database } from './database.types'
+import { uploadedProfileId } from '../../features/images/model/builtinProfileAssets'
 
 type RankingRow =
     Database['public']['Tables']['ranking_lists']['Row']
@@ -121,7 +122,7 @@ export const supabaseRankingEditorRepository:
                 name: catalogChange.item.name,
                 description: catalogChange.item.description,
                 profile_image_id:
-                catalogChange.item.profileImageId,
+                uploadedProfileId(catalogChange.item.profileImageId),
                 background_image_id:
                 catalogChange.item.backgroundImageId,
             }

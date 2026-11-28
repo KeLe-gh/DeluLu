@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import {
     useEffect,
     useId,
@@ -176,7 +177,7 @@ export function ListChatDialog({
 
         if (pending.current?.body !== body) {
             pending.current = {
-                id: crypto.randomUUID(),
+                id: createId(),
                 body,
             }
         }

@@ -1,3 +1,4 @@
+import { createId } from '../../../shared/ids/createId'
 import { useId, useRef, useState } from 'react'
 import { Modal } from '../../../shared/components/Modal'
 import { PhotoPicker } from '../../images/components/PhotoPicker'
@@ -17,7 +18,7 @@ export function CatalogProfileDialog({
     onClose: () => void
 }) {
     const nameId = useId()
-    const [id] = useState(() => item?.id ?? crypto.randomUUID())
+    const [id] = useState(() => item?.id ?? createId())
     const [name, setName] = useState(item?.name ?? '')
     const [photo, setPhoto] = useState<PhotoChange>(undefined)
     const [background, setBackground] = useState<PhotoChange>(undefined)

@@ -1,3 +1,4 @@
+import { createId } from '../../../shared/ids/createId'
 import { useState } from 'react'
 import {
     addRankingEntry,
@@ -18,7 +19,7 @@ export function useRankings() {
 
     function addRankingList(title: string): boolean {
         const newList = createRankingList({
-            id: crypto.randomUUID(),
+            id: createId(),
             title,
             timestamp: new Date().toISOString(),
         })
@@ -45,7 +46,7 @@ export function useRankings() {
         }
 
         const updatedList = addRankingEntry(list, {
-            id: crypto.randomUUID(),
+            id: createId(),
             itemId,
             position,
             timestamp: new Date().toISOString(),

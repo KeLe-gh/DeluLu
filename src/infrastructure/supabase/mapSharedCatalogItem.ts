@@ -7,7 +7,9 @@ export function mapSharedCatalogItem(row: CatalogRow) {
 
     return {
         ...item,
-        profileImageId: item.profileImageId
+        profileImageId: item.profileImageId?.startsWith('pokemon:')
+            ? item.profileImageId
+            : item.profileImageId
             ? `${row.owner_id}/${item.profileImageId}`
             : null,
         backgroundImageId: item.backgroundImageId

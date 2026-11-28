@@ -4,6 +4,7 @@ import { supabase } from './client'
 import { mapCatalogItem } from './database.mappers'
 import type { Database } from './database.types'
 import { readAllRows } from './readAllRows'
+import { uploadedProfileId } from '../../features/images/model/builtinProfileAssets'
 
 type CatalogRow =
     Database['public']['Tables']['catalog_items']['Row']
@@ -36,7 +37,7 @@ export const supabaseCatalogRepository: CatalogManagerRepository = {
                 p_name: item.name,
                 p_description: item.description,
                 p_profile_image_id:
-                    item.profileImageId ?? undefined,
+                    uploadedProfileId(item.profileImageId) ?? undefined,
                 p_background_image_id:
                     item.backgroundImageId ?? undefined,
                 p_expected_revision:

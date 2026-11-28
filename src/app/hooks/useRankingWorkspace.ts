@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import { useEffect, useRef, useState } from 'react'
 import {
     createCatalogItem,
@@ -284,7 +285,7 @@ export function useRankingWorkspace({
     function createList(title: string): Promise<boolean> {
         return save(() => {
             const list = createRankingList({
-                id: crypto.randomUUID(),
+                id: createId(),
                 title,
                 timestamp: new Date().toISOString(),
             })
@@ -421,7 +422,7 @@ export function useRankingWorkspace({
             const timestamp = new Date().toISOString()
 
             const item = createCatalogItem({
-                id: crypto.randomUUID(),
+                id: createId(),
                 name,
                 timestamp,
             })
@@ -431,7 +432,7 @@ export function useRankingWorkspace({
             }
 
             const list = addRankingEntry(storedList.value, {
-                id: crypto.randomUUID(),
+                id: createId(),
                 itemId: item.id,
                 position,
                 timestamp,
@@ -471,7 +472,7 @@ export function useRankingWorkspace({
             }
 
             const list = addRankingEntry(storedList.value, {
-                id: crypto.randomUUID(),
+                id: createId(),
                 itemId,
                 position,
                 timestamp: new Date().toISOString(),

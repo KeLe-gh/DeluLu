@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useProfileImageStore } from '../ProfileImageContext'
 import type { ImageId } from '../../../shared/types/list.types'
 import './ProfilePhoto.css'
+import { builtinProfileAssetUrl } from '../model/builtinProfileAssets'
 
 export function ProfilePhoto({
     imageId,
@@ -15,10 +16,11 @@ export function ProfilePhoto({
     const store = useProfileImageStore()
     const [result, setResult] = useState<{ source: Blob | ImageId; url: string } | null>(null)
     const source = preview ?? imageId
-    const url = result?.source === source ? result.url : null
+    const builtin = typeof source === 'string' ? builtinProfileAssetUrl(source) : null
+    const url = builtin ?? (result?.source === source ? result.url : null)
 
     useEffect(() => {
-        if (!source) return
+        if (!source || builtin) return
         let active = true
         let objectUrl: string | null = null
 
@@ -37,7 +39,7 @@ export function ProfilePhoto({
             active = false
             if (objectUrl) URL.revokeObjectURL(objectUrl)
         }
-    }, [source, store])
+    }, [source, store, builtin])
 
     return (
         <span className="profile-photo" aria-hidden="true">

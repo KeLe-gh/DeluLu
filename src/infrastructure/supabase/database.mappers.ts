@@ -21,7 +21,7 @@ export function mapCatalogItem(
             id: row.id,
             name: row.name,
             description: row.description,
-            profileImageId: row.profile_image_id,
+            profileImageId: row.profile_image_id ?? (row.pokemon_asset_key ? `pokemon:${row.pokemon_asset_key}` : null),
             backgroundImageId: row.background_image_id,
             createdAt: row.created_at,
             updatedAt: row.updated_at,

@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import { useId, useRef, useState } from 'react'
 import { Modal } from '../../shared/components/Modal'
 import type {
@@ -22,7 +23,7 @@ export function MediaThoughtDialog({
     const prefix = useId()
 
     const [id] = useState(
-        () => thought?.id ?? crypto.randomUUID(),
+        () => thought?.id ?? createId(),
     )
     const [revision] = useState(
         () => thought?.revision ?? null,

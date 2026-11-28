@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import type { ProfileImageStore } from '../../features/images/model/profileImageStore'
 import { supabase } from './client'
 
@@ -46,7 +47,7 @@ export const supabaseProfileImageStore: ProfileImageStore = {
             return cached.id
         }
 
-        const id = crypto.randomUUID()
+        const id = createId()
 
         const { error } = await supabase.storage
             .from(bucket)

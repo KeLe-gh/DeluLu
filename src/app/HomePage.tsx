@@ -1,4 +1,5 @@
 import { useAppNavigation } from './hooks/useAppNavigation'
+import { PokemonHomeControls } from '../features/pokemon/components/PokemonHomeControls'
 
 interface HomePageProps {
     onOpenLists: () => void
@@ -61,6 +62,7 @@ export function HomePage({
                     </button>
                 ))}
             </nav>
+            <PokemonHomeControls />
         </main>
     )
 }

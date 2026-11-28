@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import { supabase } from './client'
 import { mapCatalogItem } from './database.mappers'
 import { readAllRows } from './readAllRows'
@@ -60,7 +61,7 @@ export async function addSharedRankingEntry(input: {
                 {
                     p_list_id: input.listId,
                     p_expected_revision: input.revision,
-                    p_entry_id: crypto.randomUUID(),
+                    p_entry_id: createId(),
                     p_position: input.position,
                     p_name: source ? undefined : input.name,
                     p_source_item_id: source?.value.id,

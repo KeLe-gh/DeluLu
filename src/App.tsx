@@ -17,6 +17,9 @@ import { supabaseRankingEditorRepository } from './infrastructure/supabase/supab
 import { supabaseTierRepository } from './infrastructure/supabase/supabaseTierRepository'
 import { ModalFeedbackContext } from './shared/components/ModalFeedbackContext'
 import './App.css'
+import { pokemonEnabled } from './features/pokemon/pokemon.config'
+
+const PokemonModeProvider = lazy(() => import('./features/pokemon/ConnectedPokemonProvider'))
 
 const CatalogWorkspace = lazy(
     () => import('./features/catalog/CatalogWorkspace'),
@@ -312,7 +315,11 @@ function App() {
             <ProfileImageContext.Provider
                 value={supabaseProfileImageStore}
             >
-                <DeluluApp />
+                {pokemonEnabled ? (
+                    <Suspense fallback={<p role="status">Pokémon-Modus wird vorbereitet …</p>}>
+                        <PokemonModeProvider><DeluluApp /></PokemonModeProvider>
+                    </Suspense>
+                ) : <DeluluApp />}
             </ProfileImageContext.Provider>
         </AuthGate>
     )

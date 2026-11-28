@@ -59,6 +59,7 @@ export type Database = {
             }
             catalog_items: {
                 Row: {
+                    pokemon_asset_key?: string | null
                     background_image_id: string | null
                     created_at: string
                     description: string

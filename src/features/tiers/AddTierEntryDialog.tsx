@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import { useId, useRef, useState } from 'react'
 import type { CatalogItem } from '../catalog'
 import type { TierList } from '../../shared/types/list.types'
@@ -18,8 +19,8 @@ export function AddTierEntryDialog({
     onClose: () => void
 }) {
     const nameId = useId()
-    const [entryId] = useState(() => crypto.randomUUID())
-    const [newItemId] = useState(() => crypto.randomUUID())
+    const [entryId] = useState(() => createId())
+    const [newItemId] = useState(() => createId())
     const [mode, setMode] = useState<'new' | 'catalog'>('new')
     const [name, setName] = useState('')
     const [itemId, setItemId] = useState('')

@@ -1,3 +1,4 @@
+import { createId } from '../../shared/ids/createId'
 import { useId, useRef, useState } from 'react'
 import { Modal } from '../../shared/components/Modal'
 import { CakeArtwork } from './HearMeOutCake'
@@ -13,7 +14,7 @@ export function CreateTierListDialog({
     onClose: () => void
 }) {
     const nameId = useId()
-    const [id] = useState(() => crypto.randomUUID())
+    const [id] = useState(() => createId())
     const [name, setName] = useState('')
     const [step, setStep] = useState<'name' | 'style'>('name')
     const [styleId, setStyleId] = useState<TierStyleId | null>(null)

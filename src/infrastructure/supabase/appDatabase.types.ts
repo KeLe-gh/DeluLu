@@ -34,7 +34,9 @@ export type AppDatabase = Omit<Database, 'public'> & {
         Functions:
             Database['public']['Functions'] &
             import('./tierSharing.types').TierSharingFunctions &
-            import('./chatDatabase.types').ChatFunctions & {
+            import('./chatDatabase.types').ChatFunctions &
+            import('./pokemonDatabase.types').PokemonFunctions & {
+            // Pokémon functions are additive and unavailable to non-testers.
             edit_shared_ranking_entry: {
                 Args: {
                     p_list_id: string
